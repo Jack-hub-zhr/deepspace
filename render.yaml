@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: deepspace
+    runtime: static
+    buildCommand: echo "static portal - no build"
+    staticPublishPath: ./public
+    autoDeploy: true
