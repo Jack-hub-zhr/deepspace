@@ -1,3 +1,8 @@
+> **⚠️ 遗留方案（已弃用）**：本仓库是早期的「GPU 云主机串流」门户方案。
+> 现已改为**纯静态直连方案**：游戏 fork [Jack-hub-zhr/deepspace-pad](https://github.com/Jack-hub-zhr/deepspace-pad)
+> 直接部署在 https://deepspace-pad.onrender.com ，在 iPad 浏览器本地以 WebGPU 运行，无需 GPU 云主机。
+> 基于 [Eray114514 的 深空 Deep Space](https://github.com/Eray114514/Deep-Space)（MIT + 署名）。
+
 # 深空 · Deep Space 云串流门户
 
 在 iPad Pro M4 上通过浏览器游玩「深空」的云串流方案入口。
