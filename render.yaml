@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: deepspace
+    name: deepspace-pad
     runtime: static
     buildCommand: echo "static portal - no build"
     staticPublishPath: ./public
