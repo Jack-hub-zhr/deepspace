@@ -1,0 +1,6 @@
+# 把 REPLACE-PUBLIC-IP 换成 GPU 主机公网 IP，点改横线（例：203-0-113-7.sslip.io）
+# sslip.io 是免费泛解析域名，Caddy 会自动签发 Let's Encrypt 证书
+REPLACE-PUBLIC-IP.sslip.io {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}
