@@ -13,7 +13,8 @@
                                 └─ Caddy（自动 TLS，sslip.io 域名）
     Render 静态站（本仓库 public/）──门户入口──▶ GPU 主机
 
-- 门户：https://deepspace.onrender.com （Render 免费静态站，不休眠）
+- 门户：https://deepspace-i5mk.onrender.com （Render 免费静态站，不休眠）
+- 注：deepspace 子域名已被全平台占用，Render 自动分配了带后缀的地址；如需更干净的名字可重建服务迁移。
 - 游戏本体跑在 GPU 云主机上，Render 不运行游戏、不转发 WebRTC。
 
 ## 目录
