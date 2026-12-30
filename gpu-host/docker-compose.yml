@@ -1,0 +1,36 @@
+services:
+  neko:
+    image: ghcr.io/m1k1o/neko/nvidia-google-chrome:latest
+    restart: unless-stopped
+    shm_size: "2gb"
+    environment:
+      NEKO_SERVER_BIND: "0.0.0.0:8080"
+      NEKO_DESKTOP_SCREEN: "1600x1000@30"
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: "CHANGE_ME_player"
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: "CHANGE_ME_admin"
+      NEKO_WEBRTC_UDPMUX: "52100"
+      NEKO_WEBRTC_TCPMUX: "52100"
+      NEKO_WEBRTC_NAT1TO1: "REPLACE_PUBLIC_IP"
+      NEKO_WEBRTC_ICELITE: "true"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "all"
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "52100:52100/udp"
+      - "52100:52100/tcp"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  caddy_data:
